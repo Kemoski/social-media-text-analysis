@@ -19,7 +19,7 @@ echo [2/4] Python 3.11 sanal ortami: %SMA_VENV%
 if exist "%SMA_VENV%\Scripts\python.exe" goto venv_hazir
 where uv > nul 2>&1
 if errorlevel 1 goto py_launcher
-uv venv --python 3.11 "%SMA_VENV%"
+uv venv --seed --python 3.11 "%SMA_VENV%"
 goto venv_hazir
 :py_launcher
 py -3.11 -m venv "%SMA_VENV%"
