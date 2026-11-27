@@ -1,0 +1,111 @@
+{
+ "id": 1964396930,
+ "label": 1,
+ "ham": "Yeahhh It is the best #bundle EVER.  http://www.mupromo.com/ Sorry Panic, but this bundle is Sup. #macos (thanks to @egenial)",
+ "adimlar": [
+  [
+   "HTML kodları çözülür (&amp; → &)",
+   "Yeahhh It is the best #bundle EVER.  http://www.mupromo.com/ Sorry Panic, but this bundle is Sup. #macos (thanks to @egenial)"
+  ],
+  [
+   "Küçük harfe çevrilir",
+   "yeahhh it is the best #bundle ever.  http://www.mupromo.com/ sorry panic, but this bundle is sup. #macos (thanks to @egenial)"
+  ],
+  [
+   "Bağlantılar (URL) silinir",
+   "yeahhh it is the best #bundle ever.    sorry panic, but this bundle is sup. #macos (thanks to @egenial)"
+  ],
+  [
+   "@kullanıcı etiketleri silinir",
+   "yeahhh it is the best #bundle ever.    sorry panic, but this bundle is sup. #macos (thanks to  )"
+  ],
+  [
+   "# işareti silinir, kelime kalır",
+   "yeahhh it is the best  bundle ever.    sorry panic, but this bundle is sup.  macos (thanks to  )"
+  ],
+  [
+   "Uzatılmış harfler kısaltılır",
+   "yeahh it is the best  bundle ever.    sorry panic, but this bundle is sup.  macos (thanks to  )"
+  ],
+  [
+   "Noktalama, sayı ve fazla boşluk silinir",
+   "yeahh it is the best bundle ever sorry panic but this bundle is sup macos thanks to"
+  ]
+ ],
+ "kelimelere_bolunmus": [
+  "yeahh",
+  "it",
+  "is",
+  "the",
+  "best",
+  "bundle",
+  "ever",
+  "sorry",
+  "panic",
+  "but",
+  "this",
+  "bundle",
+  "is",
+  "sup",
+  "macos",
+  "thanks",
+  "to"
+ ],
+ "stopword_sonrasi": [
+  "yeahh",
+  "best",
+  "bundle",
+  "ever",
+  "sorry",
+  "panic",
+  "bundle",
+  "sup",
+  "macos",
+  "thanks"
+ ],
+ "hashtags": [
+  "bundle",
+  "macos"
+ ],
+ "mentions": [
+  "egenial"
+ ],
+ "happy_ornekleri": [
+  [
+   "Happy",
+   [
+    "happy"
+   ]
+  ],
+  [
+   "happy!!",
+   [
+    "happy"
+   ]
+  ],
+  [
+   "HAPPY :)",
+   [
+    "happy"
+   ]
+  ],
+  [
+   "#happy",
+   [
+    "happy"
+   ]
+  ],
+  [
+   "happyyyy",
+   [
+    "happyy"
+   ]
+  ],
+  [
+   "happyyyyyyy",
+   [
+    "happyy"
+   ]
+  ]
+ ]
+}

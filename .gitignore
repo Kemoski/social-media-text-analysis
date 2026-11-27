@@ -1,0 +1,18 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Veri (boyut nedeniyle repoda yok; KURULUM.bat / src/veri_indir.py indirir)
+data/
+
+# Spark
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Sunum: PowerPoint kilit dosyaları ve geçici sürümler
+sunum/~$*
+sunum/_*.pptx
+sunum/yedek_*.pptx

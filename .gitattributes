@@ -1,0 +1,5 @@
+* text=auto
+# Windows cmd betikleri CRLF satır sonu ister (goto etiketleri LF ile bozulur)
+*.bat text eol=crlf
+*.pptx binary
+*.png binary

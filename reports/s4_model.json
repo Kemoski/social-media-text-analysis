@@ -1,0 +1,20 @@
+{
+  "egitim_tweet": 1270217,
+  "test_tweet": 318474,
+  "elle_etiketli_tweet": 359,
+  "modeller": {
+    "Lojistik Regresyon": {
+      "test_dogruluk": 0.7834,
+      "test_f1": 0.7834,
+      "elle_etiketli_dogruluk": 0.8217,
+      "egitim_suresi_sn": 42.977
+    },
+    "Naive Bayes": {
+      "test_dogruluk": 0.7614,
+      "test_f1": 0.7614,
+      "elle_etiketli_dogruluk": 0.7716,
+      "egitim_suresi_sn": 20.637
+    }
+  },
+  "en_iyi_model": "Lojistik Regresyon"
+}

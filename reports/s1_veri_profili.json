@@ -1,0 +1,87 @@
+{
+  "kaynak": "Sentiment140 (Go, Bhayani & Huang, 2009) — Stanford",
+  "dosya_boyutu_MB": 238.8,
+  "satir_sayisi": 1600000,
+  "null_sayilari": {
+    "id": 0,
+    "user": 0,
+    "text": 0,
+    "label": 0,
+    "created_at": 0
+  },
+  "tekrar_eden_id": 1685,
+  "tekrar_eden_metin": 18534,
+  "benzersiz_kullanici": 659775,
+  "tarih_araligi": {
+    "ilk": "2009-04-07 08:19:45",
+    "son": "2009-06-25 20:28:31"
+  },
+  "etiket_dagilimi": {
+    "negatif": 800000,
+    "pozitif": 800000
+  },
+  "metin_istatistikleri": {
+    "ort_karakter": 74.0901,
+    "medyan_karakter": 69.0,
+    "max_karakter": 374.0,
+    "ort_kelime": 13.1755,
+    "medyan_kelime": 12.0,
+    "url_iceren_oran": 0.0473,
+    "mention_iceren_oran": 0.4615,
+    "hashtag_iceren_oran": 0.0224,
+    "unlem_iceren_oran": 0.3009,
+    "ort_buyuk_harf_orani": 0.0463
+  },
+  "etikete_gore_ort_kelime": {
+    "negatif": 13.58,
+    "pozitif": 12.77
+  },
+  "toplam_token_ham": 19955572,
+  "benzersiz_kelime_ham": 608534,
+  "dil_dagilimi_ornek": {
+    "ornek_boyutu": 5000,
+    "dagilim": {
+      "en": 4687,
+      "so": 36,
+      "af": 34,
+      "nl": 26,
+      "tl": 25,
+      "no": 21,
+      "cy": 17,
+      "fr": 17,
+      "it": 16,
+      "de": 15,
+      "id": 15,
+      "et": 12,
+      "fi": 11,
+      "sv": 11,
+      "da": 10,
+      "ca": 9,
+      "pl": 8,
+      "sq": 6,
+      "hr": 6,
+      "es": 5,
+      "ro": 4,
+      "vi": 2,
+      "tr": 2,
+      "sl": 1,
+      "sw": 1,
+      "hu": 1,
+      "pt": 1,
+      "sk": 1
+    }
+  },
+  "kullanici_basina_tweet": {
+    "ort": 2.43,
+    "medyan": 1.0,
+    "max": 549.0
+  },
+  "parquet_boyutu_MB": 121.6,
+  "sureler_sn": {
+    "csv_okuma_ve_donusum": 11.904,
+    "kalite_kontrolleri": 6.886,
+    "dil_ozellikleri": 12.773,
+    "dil_tespiti_ornek": 23.443,
+    "parquet_yazma": 4.824
+  }
+}

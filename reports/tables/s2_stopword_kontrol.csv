@@ -1,0 +1,12 @@
+﻿kelime,tweet,pozitif_orani,tweet_yuzdesi,grup
+the,426694,0.509,26.9,stopword
+a,333841,0.52,21.0,stopword
+and,271209,0.493,17.1,stopword
+of,169951,0.495,10.7,stopword
+i,571708,0.401,36.0,stopword
+my,281828,0.403,17.7,stopword
+you,225147,0.651,14.2,stopword
+not,104267,0.31,6.6,korunan
+no,72489,0.293,4.6,korunan
+sad,28476,0.05,1.8,karsilastirma
+love,61190,0.736,3.9,karsilastirma

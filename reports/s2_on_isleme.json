@@ -1,0 +1,17 @@
+{
+  "girdi_satir": 1600000,
+  "celiskili_etiketli_id": 1685,
+  "celiskili_cikarilan_satir": 3370,
+  "bos_kalan_tweet": 7939,
+  "cikti_satir": 1588691,
+  "sozluk_boyutu": {
+    "ham_bosluk_bolmeli": 1194206,
+    "temiz_token": 257233,
+    "azalma_orani": 0.7846
+  },
+  "ort_token": 6.98,
+  "sureler_sn": {
+    "on_isleme": 61.635,
+    "parquet_yazma": 24.515
+  }
+}
