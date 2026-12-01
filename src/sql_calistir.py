@@ -9,19 +9,23 @@ Sınıfta bir soruya cevap vermek için:
     python src\\sql_calistir.py "SELECT COUNT(*) FROM tweets"
 
 Kullanılabilen tablolar (view):
+    csv_ham    : indirilen CSV dosyasının hiç dokunulmamış hâli (target, id, date_str, query, user, text — hepsi metin)
     tweets_ham : Öğrenci 1'in hazırladığı ham veri   (id, created_at, user, text, label)
     tweets     : Öğrenci 2'nin temizlediği veri       (+ clean_text, tokens, hashtags, mentions ...)
     tahminler  : Öğrenci 4'ün model tahminleri        (id, created_at, label, prediction)
 """
 import sys
 
-from common import CLEAN_PARQUET, ROOT, TAHMIN_PARQUET, TWEETS_PARQUET, get_spark
+from common import CLEAN_PARQUET, RAW_TRAIN, ROOT, TAHMIN_PARQUET, TWEETS_PARQUET, get_spark, raw_schema
 
 SORGU_KLASORU = ROOT / "sorgular"
 
 
 def tablolari_kaydet(spark):
     """Parquet dosyalarını SQL'de kullanılabilir tablo adlarıyla kaydeder."""
+    if RAW_TRAIN.exists():   # ham CSV, hiçbir işlem yapılmadan (dosya Latin-1 kodlamalı, başlık satırı yok)
+        spark.read.csv(str(RAW_TRAIN), schema=raw_schema(), encoding="ISO-8859-1", quote='"', escape='"') \
+            .createOrReplaceTempView("csv_ham")
     if TWEETS_PARQUET.exists():
         spark.read.parquet(str(TWEETS_PARQUET)).createOrReplaceTempView("tweets_ham")
     if CLEAN_PARQUET.exists():
@@ -52,7 +56,7 @@ def konsol(spark):
     - .sorgular  -> sorgu dosyalarını listeler
     - cikis      -> konsolu kapatır
     """
-    print("\nSpark SQL konsolu hazır. Tablolar: tweets_ham, tweets, tahminler")
+    print("\nSpark SQL konsolu hazır. Tablolar: csv_ham, tweets_ham, tweets, tahminler")
     print("SQL yazıp ; ile bitirin  |  dosya adı: 07_en_sik_hashtagler  |  .tablolar  .sorgular  cikis")
     print("Spark arayüzü: http://localhost:4040\n")
     tampon = []

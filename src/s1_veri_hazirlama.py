@@ -70,7 +70,9 @@ def main():
         profile["tekrar_eden_id"] = n_rows - df.select("id").distinct().count()
         profile["tekrar_eden_metin"] = n_rows - df.select("text").distinct().count()
         profile["benzersiz_kullanici"] = df.select("user").distinct().count()
-        rng = df.agg(F.min("created_at").alias("ilk"), F.max("created_at").alias("son")).first()
+        # date_format Spark içinde (UTC) çalışır; datetime olarak alınırsa Python yerel saate (+3) kaydırır
+        rng = df.agg(F.date_format(F.min("created_at"), "yyyy-MM-dd HH:mm:ss 'UTC'").alias("ilk"),
+                     F.date_format(F.max("created_at"), "yyyy-MM-dd HH:mm:ss 'UTC'").alias("son")).first()
         profile["tarih_araligi"] = {"ilk": rng["ilk"], "son": rng["son"]}
         profile["etiket_dagilimi"] = {("pozitif" if r["label"] else "negatif"): r["count"]
                                       for r in df.groupBy("label").count().collect()}

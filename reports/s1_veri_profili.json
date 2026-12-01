@@ -13,8 +13,8 @@
   "tekrar_eden_metin": 18534,
   "benzersiz_kullanici": 659775,
   "tarih_araligi": {
-    "ilk": "2009-04-07 08:19:45",
-    "son": "2009-06-25 20:28:31"
+    "ilk": "2009-04-07 05:19:45 UTC",
+    "son": "2009-06-25 17:28:31 UTC"
   },
   "etiket_dagilimi": {
     "negatif": 800000,
@@ -78,10 +78,10 @@
   },
   "parquet_boyutu_MB": 121.6,
   "sureler_sn": {
-    "csv_okuma_ve_donusum": 11.904,
-    "kalite_kontrolleri": 6.886,
-    "dil_ozellikleri": 12.773,
-    "dil_tespiti_ornek": 23.443,
-    "parquet_yazma": 4.824
+    "csv_okuma_ve_donusum": 11.149,
+    "kalite_kontrolleri": 6.56,
+    "dil_ozellikleri": 12.17,
+    "dil_tespiti_ornek": 25.529,
+    "parquet_yazma": 5.559
   }
 }

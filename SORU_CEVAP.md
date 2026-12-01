@@ -41,7 +41,52 @@ C:\dev\venvs\sma311\Scripts\python.exe src\sql_calistir.py "SELECT COUNT(*) FROM
 
 `flag` sütununun tek değerli olduğunu gösteren SQL:
 ```sql
-SELECT query, COUNT(*) FROM tweets_ham_csv GROUP BY query;   -- tek satır: NO_QUERY | 1600000
+SELECT query, COUNT(*) FROM csv_ham GROUP BY query;   -- tek satır: NO_QUERY | 1600000
+```
+
+### Soru: "Her sütunun min / max / ortalaması neydi, boş değer var mıydı, neleri sildiniz?"
+
+Kaynak: `src/s1_sutun_profili.py` → `reports/tables/s1_sutun_profili.csv`. Konsolda tek komut: `16_ham_sutun_profili`.
+Tablo `csv_ham`, indirilen dosyanın **hiç dokunulmamış** hâlidir. Dosya Latin-1 kodlamalıdır ve başlık satırı yoktur.
+
+| Sütun | Anlamı | Boş / eksik | Farklı değer | Min | Max | Ortalama | Not |
+|---|---|---|---|---|---|---|---|
+| target | Duygu etiketi | 0 | 2 | 0 | 4 | 2,0 | 800.000 tane 0 (negatif), 800.000 tane 4 (pozitif) → `label` 0/1, ort. 0,50 |
+| ids | Tweet kimlik no | 0 | 1.598.315 | 1467810369 | 2329205794 | — | 1.685 id iki kez geçiyor (etiketleri çelişkili) |
+| date | Tarih-saat (metin, PDT) | 0 | 774.363 | 2009-04-07 05:19 UTC | 2009-06-25 17:28 UTC | — | Tümü tarihe çevrilebildi; 80 günlük aralıkta yalnızca 41 günde veri var |
+| flag | Arama sorgusu | 0 | **1** | — | — | — | Hepsi `NO_QUERY` → **kaldırıldı** |
+| user | Kullanıcı adı | 0 | 659.775 | 1 tweet | 549 tweet | 2,43 tweet | Kullanıcı başına; medyan 1, en aktif `lost_dog` |
+| text | Tweet metni | 0 | 1.581.466 | 6 karakter | 374 karakter | 74,1 karakter | Medyan 69; kelime: min 1, max 64, ort. 13,2; 18.534 metin tekrarı |
+
+**Boş değer var mıydı?** Hayır. Altı sütunun hiçbirinde NULL, boş metin (`''`) ya da yalnızca boşluktan oluşan değer yok. Bu yüzden eksik değer doldurma (imputation) gerekmedi. Tarih sütununda da tarihe çevrilemeyen satır yok.
+- `text` için min 6 karakter, `" just "` gibi boşluklu kısa tweetlerdir.
+- Max 374 karakter, Latin-1 olarak kaydedilmiş Tayca karakterli bir tweettir (2009'da Twitter sınırı 140 karakterdi; fark kodlamadan kaynaklanır).
+
+**Temizlikte ne yapıldı? (sırasıyla)**
+
+| # | İşlem | Etkilenen | Neden? | Kod |
+|---|---|---|---|---|
+| 1 | Boş değer kontrolü | 0 satır | Eksik değer olmadığı doğrulandı | `s1_sutun_profili.py`, `16_ham_sutun_profili.sql` |
+| 2 | `flag` sütunu silindi | 1 sütun | Tek değerli (NO_QUERY), bilgi taşımıyor | `s1_veri_hazirlama.py → standardize()` |
+| 3 | `target` → `label` (0/4 → 0/1) | tüm satırlar | `AVG(label)` doğrudan pozitif oranını versin | `standardize()` |
+| 4 | `date` → `created_at` (metin → UTC zaman damgası) | tüm satırlar | Metin tarih sıralanamaz ve gruplanamaz | `standardize()` |
+| 5 | Çelişkili etiketli tweetler silindi | **3.370 satır** (1.685 id × 2) | Aynı tweet hem pozitif hem negatif etiketli; doğru etiket bilinemez | `s2_on_isleme.py → celiskili_idler()` |
+| 6 | Metin temizlendi | tüm satırlar | HTML kodu, büyük harf, link, @kişi, #, uzatılmış harf, noktalama | `textproc.py → clean_text()` |
+| 7 | Kelimelere bölündü, stopword silindi | tüm satırlar | Olumsuzluklar korunarak dolgu kelimeleri çıkarıldı | `textproc.py → build_token_stages()` |
+| 8 | Temizlik sonrası boş kalanlar silindi | **7.939 satır** | Yalnızca @kişi / link / dolgu kelimesinden oluşuyordu | `s2_on_isleme.py` |
+| | **Toplam** | **1.600.000 → 1.588.691** (−11.309, %0,7) | | |
+
+**Bilerek silinmeyenler (sorulursa):**
+- **18.534 tekrar eden metin:** Çoğu farklı kişilerin yazdığı aynı kısa cümleler: "good morning" 114 farklı kullanıcı, "headache" 114 kullanıcı. Bunlar gerçek ve bağımsız paylaşımlar, silinmedi. Yalnızca etiketi çelişen tekrarlar (5. adım) silindi.
+- **Bot hesapları:** Örneğin `lost_dog` (549 tweet, hepsi "I am lost. Please help me find a good home."), `tweetpet` ("Clean Me!"), `wowlew` (210 kez "isPlayer Has Died! Sorry"). Bunlar silinmedi. Toplam etkileri küçüktür (yaklaşık 1.400 satır, verinin %0,1'i), ama dürüst bir sınırlılık ve geliştirilebilecek bir noktadır.
+- **İngilizce olmayan tweetler** (5.000 örnekte yaklaşık %6): Çoğu kısa argo tweetlerin yanlış dil tespitidir, silinmedi.
+
+Konsolda kontrol:
+```
+16_ham_sutun_profili
+```
+```sql
+SELECT user, COUNT(*) AS tweet, ROUND(AVG(label), 2) AS pozitif, FIRST(text) AS ornek FROM tweets_ham GROUP BY user ORDER BY tweet DESC LIMIT 5;
 ```
 
 ### Temizlikten sonra eklenen sütunlar

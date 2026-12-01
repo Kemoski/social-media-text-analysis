@@ -11,6 +11,7 @@ from pathlib import Path
 SRC = Path(__file__).resolve().parent
 ADIMLAR = [
     "s1_veri_hazirlama.py",       # Öğrenci 1
+    "s1_sutun_profili.py",        #   ham sütunların boş değer / min / max / ortalama profili
     "s2_on_isleme.py",            # Öğrenci 2
     "s2_adim_adim_ornek.py",      #   sunumdaki adım adım temizlik örneği
     "s2_stopword_kontrol.py",     #   stopword listesinin veriyle kontrolü

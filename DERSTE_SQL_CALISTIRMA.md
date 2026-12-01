@@ -42,6 +42,7 @@ SQL'i yanlış yazarsanız konsol kapanmaz; `HATA: [PARSE_SYNTAX_ERROR] ...` yaz
 
 | Tablo | İçerik | Sütunlar |
 |---|---|---|
+| `csv_ham` | İndirilen CSV dosyasının hiç dokunulmamış hâli (1.600.000) | target, id, date_str, query (flag), user, text (hepsi metin) |
 | `tweets_ham` | Öğrenci 1'in hazırladığı ham veri (1.600.000) | id, created_at, user, text, label |
 | `tweets` | Öğrenci 2'nin temizlediği veri (1.588.691) | + clean_text, tokens, hashtags, mentions, n_urls, n_mentions, n_hashtags, n_exclaim, n_tokens |
 | `tahminler` | Öğrenci 4'ün modelinin %20 test tahminleri | id, created_at, label, prediction |
@@ -63,6 +64,12 @@ SELECT _c0 AS target, _c1 AS ids, _c2 AS date, _c3 AS flag, _c4 AS user FROM csv
 SELECT _c3 AS flag, COUNT(*) AS adet FROM csv.`data/raw/training.1600000.processed.noemoticon.csv` GROUP BY _c3;
 ```
 → Tek satır döner: `NO_QUERY | 1600000`. Her satırda aynı değer olduğu için sütun bilgi taşımaz.
+
+**Her sütunun boş değer sayısı, min / max / ortalaması (ham dosya):**
+```
+16_ham_sutun_profili
+```
+→ Tüm sütunlarda boş değer 0. `text` uzunluğu min 6, max 374, ortalama 74,1 karakter.
 
 **Etiket dağılımı:**
 ```sql

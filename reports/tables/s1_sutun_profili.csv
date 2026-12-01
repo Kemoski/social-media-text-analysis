@@ -1,0 +1,7 @@
+﻿sutun,anlami,null,bos_metin,sadece_bosluk,farkli_deger,min,max,ortalama,not
+target,"Duygu etiketi (0 = negatif, 4 = pozitif)",0,0,0,2,0,4,2.0,"Değerler: 0 → 800,000, 4 → 800,000"
+id,Tweet'in Twitter kimlik numarası,0,0,0,1598315,1467810369,2329205794,,"1,685 id iki kez geçiyor (etiketleri çelişkili)"
+date_str,"Tweet'in atıldığı tarih-saat (metin, PDT saat dilimi)",0,0,0,774363,2009-04-07 05:19:45 UTC,2009-06-25 17:28:31 UTC,,"Metinden zaman damgasına, PDT'den UTC'ye çevrildi; tarihe çevrilemeyen satır: 0; veri olan gün sayısı: 41"
+query,Tweet'i bulmak için kullanılan arama sorgusu (belgede: flag),0,0,0,1,,,,Tüm satırlarda aynı: NO_QUERY
+user,Tweet'i atan kullanıcının adı,0,0,0,659775,1,549,2.43,Kullanıcı başına tweet; medyan 1; en aktif: lost_dog (549)
+text,Tweet metni,0,0,0,1581466,6,374,74.1,"Karakter uzunluğu (medyan 69); kelime: min 1, max 64, ort 13.2; aynı metin tekrarı: 18,534"
