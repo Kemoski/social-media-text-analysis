@@ -38,6 +38,18 @@ SQL'i yanlış yazarsanız konsol kapanmaz; `HATA: [PARSE_SYNTAX_ERROR] ...` yaz
 
 **Spark arayüzü:** Konsol açıkken tarayıcıda **http://localhost:4040** açılırsa, çalıştırdığınız her sorgunun Job, Stage ve Task'ları ve SQL sekmesinde yürütme planı görülür. Bu ekran mimari sorularında çok işe yarar.
 
+### Tabloları ve sütunları görme
+
+| Komut | Ne gösterir |
+|---|---|
+| `.tablolar` | Tüm tablolar; her birinin açıklaması, sütunları, tipleri ve **her sütunun ne işe yaradığı** (tek ekranda) |
+| `SHOW TABLES;` | Tablo adlarının listesi (standart Spark SQL komutu) |
+| `DESCRIBE tweets;` | Bir tablonun sütunları: `col_name` (ad), `data_type` (tip), `comment` (ne işe yaradığı) |
+| `DESCRIBE csv_ham;` | Ham dosyanın sütunları ve belgelerdeki karşılıkları (ids, date, flag…) |
+| `SELECT * FROM tweets LIMIT 5;` | Tablonun ilk 5 satırı (verinin nasıl göründüğü) |
+
+Açıklamalar kodda `src/sql_calistir.py` dosyasındaki `SUTUN_ACIKLAMALARI` sözlüğünde yazılıdır. Tablolar kaydedilirken Spark'a sütun yorumu (comment) olarak eklenir; bu yüzden standart `DESCRIBE` komutu da onları gösterir.
+
 ### Tablolar
 
 | Tablo | İçerik | Sütunlar |
